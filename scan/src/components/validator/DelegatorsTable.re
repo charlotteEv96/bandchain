@@ -168,7 +168,7 @@ let make = (~address) => {
                 <img src=Images.noBlock className=Styles.noDataImage />
                 <Heading
                   size=Heading.H4
-                  value="No Blocks"
+                  value="No Delegators"
                   align=Heading.Center
                   weight=Heading.Regular
                   color=Colors.bandBlue
