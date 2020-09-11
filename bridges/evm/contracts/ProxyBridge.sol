@@ -4,11 +4,11 @@ pragma solidity 0.6.11;
 pragma experimental ABIEncoderV2;
 
 import {Ownable} from "openzeppelin-solidity/contracts/access/Ownable.sol";
-import {Packets} from "./Packets.sol";
-import {IBridge} from "./IBridge.sol";
-import {ICacheBridge} from "./ICacheBridge.sol";
+import {IProxyBridge} from "./interfaces/IProxyBridge.sol";
+import {ICacheBridge} from "./interfaces/ICacheBridge.sol";
 
-contract ProxyBridge is IBridge, ICacheBridge, Ownable {
+
+contract ProxyBridge is IProxyBridge, Ownable {
     ICacheBridge public bridge;
 
     /// @notice Contract constructor
@@ -20,18 +20,18 @@ contract ProxyBridge is IBridge, ICacheBridge, Ownable {
 
     /// Set the address of the bridge contract to use
     /// @param _bridge The address of the bridge to use
-    function setBridge(ICacheBridge _bridge) external onlyOwner {
+    function setBridge(ICacheBridge _bridge) external override onlyOwner {
         bridge = _bridge;
     }
 
     /// Returns the ResponsePacket for a given RequestPacket.
     /// Reverts if can't find the related response in the mapping.
     /// @param _request A tuple that represents RequestPacket struct.
-    function getLatestResponse(RequestPacket memory _request)
+    function getLatestResponse(ICacheBridge.RequestPacket memory _request)
         external
         override
         view
-        returns (ResponsePacket memory)
+        returns (ICacheBridge.ResponsePacket memory)
     {
         return bridge.getLatestResponse(_request);
     }
@@ -42,7 +42,7 @@ contract ProxyBridge is IBridge, ICacheBridge, Ownable {
     function relayAndVerify(bytes calldata _data)
         external
         override
-        returns (RequestPacket memory, ResponsePacket memory)
+        returns (ICacheBridge.RequestPacket memory, ICacheBridge.ResponsePacket memory)
     {
         return bridge.relayAndVerify(_data);
     }
@@ -53,7 +53,7 @@ contract ProxyBridge is IBridge, ICacheBridge, Ownable {
     function relayAndMultiVerify(bytes calldata _data)
         external
         override
-        returns (RequestPacket[] memory, ResponsePacket[] memory)
+        returns (ICacheBridge.RequestPacket[] memory, ICacheBridge.ResponsePacket[] memory)
     {
         return bridge.relayAndMultiVerify(_data);
     }
